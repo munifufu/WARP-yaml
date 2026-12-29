@@ -2869,7 +2869,7 @@ function renderMihomoConfig(template, {
  */
 function 生成完整配置(wg, masque, vpnGateNodes = [], endpoints = CFG.endpoints, includeIpv6 = false, chainNodes = []) {
     const { proxies, nodeNames } = 生成proxies(wg, masque, endpoints, includeIpv6);
-    const gate = Array.isArray(vpnGateNodes) ? vpnGateNodes : [];
+    const gate = []; // 已禁用 VPN Gate OpenVPN 落地节点（部分 Clash 内核不支持 openvpn 类型）
     // 每个落地节点块自带前导 "\n"；用 "\n" 连接后相邻两块之间恰好是 1 个空行
     const vpnGateProxies = gate.map(renderVpnGateProxy).join("\n");
     const vpnGateNames = gate.map((node) => String(node.name));
